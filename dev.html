@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { Engine } from '/src/core/engine.js'; import { World } from '/src/world/world.js'; import * as THREE from 'three';
+const q = new URLSearchParams(location.search), e = new Engine(document.getElementById('c'), q.get('q') || 'high'); e.setTime('giorno', true);
+const w = new World(e); window.W = w; window.E = e; window.T = THREE; e.frame = 0;
+window.load = (id, tod) => { const t = performance.now(); w.load(id, 'm'); e.setTime(tod || w.tod, true); return [Math.round(performance.now() - t), w.kit.group.userData.tris]; };
+window.step = (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { e.frame++; e.tick(dt); w.update(dt); } e.render(); };
+window.view = (p, l, fov = 44) => { w.cam.mode = 'free'; w.cam.pos.set(...p); w.cam.look.set(...l); w.cam.fov = fov; e.camera.fov = fov; e.camera.updateProjectionMatrix(); };
+window.ready = true;
+</script>
+<script type="module">
+import { Person, LOOKS, randomLook } from '/src/world/people.js'; import * as THREE from 'three';
+window.lineup = (names) => { const e = window.E, s = new THREE.Scene(); e.use(s); e.setTime('giorno', true); s.background = new THREE.Color('#d9d2c4'); e.sky.visible = false; const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-1.5708), new THREE.MeshStandardMaterial({ color: '#cfc6b6' })); g.receiveShadow = true; s.add(g); const P = names.map((n, i) => { const p = new Person(LOOKS[n] || randomLook()); p.g.position.set((i % 6 - 2.5) * .95, 0, -Math.floor(i / 6) * 2.4); s.add(p.g); return p; }); window.PP = P; return P.length; };
+window.lstep = (n) => { const e = window.E; for (let i = 0; i < n; i++) { e.frame++; e.tick(1 / 30); window.PP.forEach(p => p.update(1 / 30)); } e.focus.set(0, 0, 0); e.render(); };
+</script>

@@ -1,0 +1,8 @@
+import fs from 'node:fs'; import { feature } from 'topojson-client';
+const t = JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-10m.json')), f = feature(t, t.objects.countries).features, K = 3.4, C = Math.cos(42 * Math.PI / 180);
+const proj = ([a, b]) => [+((a - 12.4) * C * K).toFixed(3), +(-(b - 42) * K).toFixed(3)], area = r => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
+const thin = (r, d) => { const o = [r[0]]; for (const p of r) if (Math.hypot(p[0] - o[o.length - 1][0], p[1] - o[o.length - 1][1]) > d) o.push(p); return o; };
+const get = (name, min, d, box) => { const g = f.find(x => x.properties.name === name).geometry, P = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; return P.map(p => p[0].map(proj)).filter(r => area(r) > min && (!box || r.some(q => q[0] > -28 && q[0] < 28 && q[1] > -24 && q[1] < 24))).map(r => thin(r.map(q => [Math.max(-60, Math.min(60, q[0])), Math.max(-50, Math.min(50, q[1]))]), d)); };
+const out = { italy: get('Italy', .02, .09), around: ['France', 'Switzerland', 'Austria', 'Slovenia', 'Croatia', 'Bosnia and Herz.', 'Montenegro', 'Albania', 'Tunisia', 'Germany', 'Hungary', 'Liechtenstein', 'San Marino'].flatMap(n => { try { return get(n, .06, .22, true); } catch { return []; } }) };
+fs.writeFileSync('src/world/italy.json', JSON.stringify(out)); console.log(out.italy.map(r => r.length), out.around.length, fs.statSync('src/world/italy.json').size);
+for (const [n, a, b] of [['roma', 12.5, 41.9], ['firenze', 11.25, 43.77], ['venezia', 12.33, 45.44], ['napoli', 14.25, 40.85], ['cinqueterre', 9.7, 44.13], ['milano', 9.19, 45.46], ['toscana', 11.4, 43.1]]) console.log(n, proj([a, b]));

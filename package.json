@@ -1,0 +1,25 @@
+{
+  "name": "la-settima-cartolina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5511",
+    "content": "node tools/extract.mjs",
+    "voice": "python tools/tts.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource/titillium-web": "^6.0.0",
+    "n8ao": "^2.1.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/noto-serif-sc": "^6.0.0",
+    "topojson-client": "^3.1.0",
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2"
+  }
+}

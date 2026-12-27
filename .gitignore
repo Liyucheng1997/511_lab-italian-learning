@@ -1,0 +1,6 @@
+node_modules
+dist
+release
+__pycache__
+tools/jobs.json
+tools/chars.txt

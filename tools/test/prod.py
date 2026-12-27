@@ -1,0 +1,2 @@
+import sys; sys.path.insert(0,'tools'); from play import Game
+S=sys.argv[1]; g=Game({"quality":"low"},1280,720,"http://127.0.0.1:5512/"); pg=g.pg; pg.click("[data-a=go]"); pg.click(".pick [data-v=f]"); pg.click(".su [data-a=ok]"); pg.wait_for_selector(".quest",timeout=30000); pg.wait_for_timeout(700); g.shot(f"{S}/p0.png"); pg.click("[data-go='npc:renato']"); pg.wait_for_selector(".opt",timeout=20000); pg.wait_for_timeout(300); g.shot(f"{S}/p1.png"); print("timings/字体/语音 错误:",g.errs); g.close()
