@@ -4,7 +4,9 @@
 
 ![七座城市](docs/preview.jpg)
 
-**直接玩**：到 [Releases](https://github.com/Liyucheng1997/la-settima-cartolina/releases/latest) 下载压缩包，解压后双击 `启动游戏.bat`。
+**在线玩**：<https://liyucheng1997.github.io/511_lab-italian-learning/>
+
+**下载玩**：到 [Releases](https://github.com/Liyucheng1997/511_lab-italian-learning/releases/latest) 下载压缩包，解压后双击 `启动游戏.bat`。
 
 ## 内容
 - 7 座城市：罗马、佛罗伦萨、威尼斯、那不勒斯、五渔村、米兰、托斯卡纳，21 个人物
